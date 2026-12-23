@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ocean Cove</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3f9be0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233f9be0'/%3E%3Ccircle cx='22' cy='10' r='5' fill='%23ffe08a'/%3E%3Cpath d='M0 20q8-5 16 0t16 0v12H0z' fill='%231670b0'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9fd6f2; }
+  body { font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; color: #fff;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #start { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column;
+    align-items: flex-start; justify-content: flex-end; box-sizing: border-box;
+    padding: 0 max(28px, env(safe-area-inset-right)) max(44px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
+    background: rgba(9, 44, 66, 0.2); cursor: pointer; }
+  #start h1 { margin: 0; font-size: clamp(44px, 9vw, 96px); font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; }
+  #start p { margin: 14px 0 0; font-size: 17px; line-height: 1.5; max-width: 30em; color: #e9f6fb; }
+  #go { margin-top: 22px; font: inherit; font-size: 17px; font-weight: 600; color: #0d3a52; background: #ffe08a;
+    border: 0; border-radius: 4px; padding: 14px 26px; cursor: pointer; }
+  #start.hide { display: none; }
+  #hint { position: fixed; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 4;
+    text-align: center; font-size: 14px; color: #fff; text-shadow: 0 1px 2px rgba(0, 40, 60, 0.7);
+    pointer-events: none; opacity: 0; transition: opacity 0.8s; }
+  #hint.show { opacity: 1; }
+  #stick, #knob { position: fixed; z-index: 4; border-radius: 50%; pointer-events: none; display: none; }
+  #stick { width: 110px; height: 110px; margin: -55px 0 0 -55px; border: 2px solid rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.12); }
+  #knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; background: rgba(255, 255, 255, 0.8); }
+  #err { position: fixed; inset: 0; z-index: 9; display: none; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; background: #0d3a52; font-size: 16px; line-height: 1.5; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="stick"></div><div id="knob"></div>
+<div id="hint"></div>
+<div id="start">
+  <h1>Ocean Cove</h1>
+  <p id="how"></p>
+  <button id="go" type="button">Step onto the beach</button>
+</div>
+<div id="err"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
